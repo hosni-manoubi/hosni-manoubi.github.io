@@ -1,0 +1,574 @@
+body{
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+}
+
+header{
+    display: flex;
+    height: 90px;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #000; 
+}
+
+.headerLogo{
+    display: flex;
+    width: 40%;
+    height: 100px;
+    padding-left: 20px;
+    align-items: center;
+}
+.headerLogo img{
+    width: 43px;
+    height: 43px;
+}
+.headerLogo p{
+    font-family: 'Black Ops One', cursive;
+    font-size: 35px;
+    color: #06D1F0;
+    margin-left: 2px;
+}
+
+header nav{
+    display: flex;
+    width: 60%;
+}
+
+header nav ul{
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    list-style-type: none;
+}
+header nav ul li a{
+    position: relative;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    color: white;
+    letter-spacing: 0.5px;
+    padding: 0;
+}
+header nav ul li a:after{
+    content: "";
+    position: absolute;
+    height: 2px;
+    width: 0;
+    left: 0;
+    background-color: white;
+    bottom: -10px;
+    transition: 0.5s;
+}
+header nav ul li a:hover:after{
+    width: 100%;
+}
+header nav ul li{
+    margin-right: 35px;
+}
+
+
+.banniere{
+    background-color: #000000;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)) ,url("../images/banniere.jpg");
+    width: 100%;
+    height: 495px;
+    background-size: cover;
+}
+
+.presentation{
+    width: 28.5em;
+    margin-left: 20px;
+    padding-top: 15px;
+    position: relative;
+    animation-fill-mode: backwards;
+    animation-name: progressive_text;
+    animation-duration: 5s;
+}
+@keyframes progressive_text {
+    0%{
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    100%{
+        opacity: 1;
+        transform: translateX(0); 
+    }
+}
+
+#btsItalic{
+    font-style: italic;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+#phrasePresentation{
+    font-size: 30px;
+    color: white;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: 0; 
+    margin-bottom: 0; 
+}
+#boldPresentation{
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+.textPresentation{
+    color: white;
+    line-height: 25px;
+    margin-top: 10px;
+}
+.bold{
+    font-weight: 700;
+}
+
+button{
+    width: 110px;
+    height: 40px;
+    border: solid 1px;
+    border-radius: 15px;
+    background: rgb(2,0,36);
+    background: linear-gradient(90deg, rgb(4, 0, 67) 0%, rgba(9,9,121,1) 35%, rgba(6,209,240,1) 100%);
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset;
+}
+button a{
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+button:hover{
+    filter: drop-shadow(0 0 0.75rem #0B8CB8)
+}
+.aboutContainer{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.aboutContainer .centerElem{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+    width: 95%;
+}
+
+.aboutContainer .centerElem h1{
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.titleColor{
+    color: #070470;
+}
+
+.aboutContainer .centerElem p{
+    margin-top: 0;
+    text-align: center;
+}
+
+footer{
+    background-color: #DFDFDF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 100px;
+}
+.containerFooter{
+    display: flex;
+    justify-content: space-between; 
+    flex-direction: row-reverse;  
+    padding-left: 20px;
+    padding-right: 20px; 
+    width: 80%;
+}
+
+.logoFooter{
+    display: flex;
+    align-items: center;
+}
+.logoFooter img{
+    width: 30px;
+    height: 30px;
+}
+.logoFooter p{
+    font-family: 'Black Ops One', cursive;
+    font-size: 22px;
+    color: #06D1F0;
+    margin-left: 2px;
+}
+
+.contactFooter h2{
+    font-size: 20px;
+    font-weight: 900;
+    padding-top: 20px;
+    
+}
+.contactFooter ul{
+    list-style-type: none;
+    margin-left: 2px;
+    padding-left: 0;
+    display: flex;
+    gap: 20px;
+    position: relative;
+   
+}
+.link{
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+.logoContact{
+    width: 19px;
+    height: 19px;
+}
+.sizelogo{
+    width: 20px;
+    height: 20px;
+}
+.contactFooter ul li{
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: solid 1px;
+    width: 35px;
+    height: 35px;
+    margin-top: 10px;
+    position: relative;
+}
+
+.contactFooter ul li:hover{
+    background-color: #06D1F0;
+}
+
+.copyrgth{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: solid 1px;
+    width: 80%;
+}
+.copyrgth p{
+    font-size: 12px;
+    font-weight: 500;
+}
+#competence{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+.sectionTitre{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+    width: 100%;
+}
+
+h2{
+    margin:0;
+    padding:0;
+    text-align:center;
+    position:relative;
+    font-weight: 900;
+    font-size: 25px;
+}
+h2 .trait{
+    background-color:#fff;
+    padding:0 10px;
+}
+
+.titleTrait{
+    border-bottom:1px solid #000;
+    margin-bottom:30px;
+    width: 86%;
+}
+.titleTrait .trait{
+    position: relative;
+    top: 15px;
+}
+
+.cards{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    width: 86%;
+    gap: 20px;
+}
+
+.card{
+    border: solid 1px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 250px;
+    height: 195px;
+    border-radius: 20px;
+    box-shadow: rgba(14, 30, 37, 0.12) 0px 2px 4px 0px, rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;
+}
+
+.cardImage{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 50%;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    border: solid 1px;
+    border-radius: 20px 20px 0 0;
+    background-color: #DFDFDF;
+}
+.cardImage img{
+    width: 100px;
+    height: 100px;
+}
+.cardText{
+    text-align: center;
+    height: 50%;
+}
+.cardText p{
+    font-size: 15px;
+    padding-left: 7px;
+    padding-right: 7px;
+    font-weight: 500;
+}
+
+#outils{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.outilsContainer{
+    width: 86%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.cardOutils{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 250px;
+    margin-top: 20px;
+}
+
+.cardOutils img{
+    width: 80px;
+    height: 80px;
+
+}
+.cardOutils p{
+    margin-left: 10px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+
+.interetContainer{
+    width: 86%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    margin-top: 20px;
+}
+
+.loisirFont{
+    background-color: #000000;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)) ,url("../images/loisir.jpg");
+    width: 350px;
+    height: 400px;
+    background-size: cover;
+    border: solid 2px;
+    border-radius: 20px;
+    box-shadow: rgba(136, 165, 191, 0.48) 6px 2px 16px 0px, rgba(255, 255, 255, 0.8) -6px -2px 16px 0px;
+}
+.textLoisir{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    margin-top: 20px;
+}
+
+.textLoisir p{
+    font-size: 30px;
+    text-shadow: #070470 1px 0 10px;
+    color: white;
+    text-align: left;
+    width: 85%;
+    font-weight: 700;
+}
+
+.textLoisir ul{
+    font-size: 20px;
+    font-weight: 500;
+    text-shadow: #070470 1px 0 10px;
+    color: white;
+    list-style-type: none;
+    width: 85%;
+    padding-left: 0;
+}
+.textLoisir ul li{
+    margin-bottom: 10px;
+
+}
+
+.techFont{
+    background-color: #000000;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)) ,url("../images/technologie.jpg");
+    width: 350px;
+    height: 400px;
+    background-size: cover;
+    border: solid 2px;
+    border-radius: 20px;
+    box-shadow: rgba(136, 165, 191, 0.48) 6px 2px 16px 0px, rgba(255, 255, 255, 0.8) -6px -2px 16px 0px;
+}
+.cultureFont{
+    background-color: #000000;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)) ,url("../images/culture.jpg");
+    width: 350px;
+    height: 400px;
+    background-size: cover;
+    border: solid 2px;
+    border-radius: 20px;
+    box-shadow: rgba(136, 165, 191, 0.48) 6px 2px 16px 0px, rgba(255, 255, 255, 0.8) -6px -2px 16px 0px;
+}
+#interet{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.langageFont{
+    background-color: #000000;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)) ,url("../images/langage.jpg");
+    width: 350px;
+    height: 400px;
+    background-size: cover;
+    border: solid 2px;
+    border-radius: 20px;
+    box-shadow: rgba(136, 165, 191, 0.48) 6px 2px 16px 0px, rgba(255, 255, 255, 0.8) -6px -2px 16px 0px;
+}
+
+@media screen and (max-width: 800px){
+    header{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 150px;
+    }
+    .headerLogo{
+        width: 95%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    header nav{
+        width: 95%;
+    }
+    header nav ul{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .banniere{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+    }
+    .presentation{
+       display: flex;
+       flex-direction: column;
+       justify-content: center;
+       align-items: center;
+    }
+    .centerElem{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 90%;
+    }
+    .cards{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .interetContainer{
+        width: 86%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    
+}
+
+@media screen and (max-width: 500px) {
+    .headerLogo img{
+        width: 40px;
+        height: 40px;
+    }
+    .headerLogo p{
+        font-family: 'Black Ops One', cursive;
+        font-size: 30px;
+        color: #06D1F0;
+        margin-left: 2px;
+    }
+    header nav ul li a{
+        position: relative;
+        text-decoration: none;
+        font-size: 11px;
+        font-weight: 500;
+        color: white;
+        letter-spacing: 0.5px;
+        padding: 0;
+    }
+    #phrasePresentation{
+        font-size: 25px;
+    }
+    .textPresentation{
+        font-size: 13.5px;
+    }
+    .loisirFont , .techFont, .cultureFont, .langageFont{
+        width: 300px;
+        height: 400px;
+        
+    }
+    .logoFooter img{
+        width: 25px;
+        height: 25px;
+    }
+    .logoFooter p{
+        font-size: 18px;
+    }
+}
