@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille technologique — Passkeys : la fin des mots de passe ? | Hosni Manoubi</title>
+    <meta name="description" content="Veille technologique d'Hosni Manoubi sur les clés d'accès (passkeys) : principe, chronologie 2022-2026, chiffres, limites et recommandations pour l'entreprise.">
+    <meta name="author" content="Hosni Manoubi">
+    <meta name="theme-color" content="#000000">
+    <link rel="canonical" href="https://hosni-manoubi.github.io/veille.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Veille technologique — Passkeys : la fin des mots de passe ? | Hosni Manoubi">
+    <meta property="og:description" content="Veille technologique d'Hosni Manoubi sur les clés d'accès (passkeys) : principe, chronologie 2022-2026, chiffres, limites et recommandations pour l'entreprise.">
+    <meta property="og:url" content="https://hosni-manoubi.github.io/veille.html">
+    <meta property="og:image" content="https://hosni-manoubi.github.io/images/banniere.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/veilleStyle.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="headerLogo" href="./index.html" aria-label="Hosni Manoubi — accueil">
+                <img src="images/logo.png" alt="" width="40" height="40">
+                <span>Hosni Manoubi</span>
+            </a>
+            <button class="burger" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+                <ul>
+                    <li><a href="./index.html">Accueil</a></li>
+                    <li><a href="./apropos.html">À propos</a></li>
+                    <li><a href="./projet.html">Projets</a></li>
+                    <li><a href="./veille.html" aria-current="page">Veille</a></li>
+                    <li><a class="nav-cv" href="./doc/cv.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Mon CV</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenu">
+        <section class="banniere banniere--veille banniere--center">
+            <div class="container">
+                <div class="presentation" style="max-width:none">
+                    <span class="update-pill">Mise à jour : décembre 2026</span>
+                    <p class="eyebrow">Veille technologique</p>
+                    <h1 class="page-title">PASSKEYS</h1>
+                    <p class="hero-question">Les clés d'accès vont-elles remplacer les mots de passe&nbsp;?</p>
+                    <p class="hero-text">Je suis ce sujet depuis 2023, quand Google a ouvert les clés d'accès à tous ses comptes. Trois ans plus tard, voici le bilan : ce qui tient ses promesses, ce qui coince encore, et ce que cela change pour une DSI.</p>
+                    <div class="btn-row">
+                        <a class="btn" href="#bilan">Le bilan 2026<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+                        <a class="btn btn-ghost" href="#sources">Mes sources<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" id="principe" aria-labelledby="t-principe">
+            <div class="container">
+                <div class="sectionTitre"><h2 class="titleTrait" id="t-principe"><span><span class="titleColor">LE</span> PRINCIPE</span></h2></div>
+                <p class="section-lead">Une clé d'accès remplace le mot de passe par une paire de clés cryptographiques, selon les standards FIDO2 / WebAuthn. Rien de secret n'est stocké chez le service.</p>
+                <div class="steps">
+                    <article class="step reveal"><h3>Création</h3><p>À l'inscription, l'appareil génère une paire de clés. La clé publique est envoyée au service ; la clé privée reste sur l'appareil ou dans le gestionnaire de l'utilisateur.</p></article>
+                    <article class="step reveal"><h3>Connexion</h3><p>Le service envoie un défi que l'appareil signe avec la clé privée, après déverrouillage par empreinte, visage ou code PIN. La biométrie ne quitte jamais l'appareil.</p></article>
+                    <article class="step reveal"><h3>Vérification</h3><p>Le service vérifie la signature avec la clé publique. La clé est liée au vrai nom de domaine : un faux site n'obtient rien de réutilisable.</p></article>
+                </div>
+                <div class="compare reveal">
+                    <div class="old">
+                        <h3>Mot de passe</h3>
+                        <ul>
+                            <li>Secret partagé, stocké chez le service : une fuite expose les comptes.</li>
+                            <li>Souvent réutilisé d'un site à l'autre.</li>
+                            <li>Hameçonnable : faux site, faux SMS, faux appel.</li>
+                            <li>Oublis et réinitialisations fréquents.</li>
+                        </ul>
+                    </div>
+                    <div class="new">
+                        <h3>Clé d'accès</h3>
+                        <ul>
+                            <li>Le service ne stocke qu'une clé publique, inutile seule.</li>
+                            <li>Une clé unique par service.</li>
+                            <li>Résistante à l'hameçonnage : liée au domaine.</li>
+                            <li>Déverrouillage local, plus rapide.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" id="chronologie" aria-labelledby="t-chrono">
+            <div class="container">
+                <div class="sectionTitre"><h2 class="titleTrait" id="t-chrono"><span><span class="titleColor">LA</span> CHRONOLOGIE</span></h2></div>
+                <ol class="timeline">
+                    <li class="reveal">
+                        <div class="tl-card">
+                            <span class="tl-date">Mai 2022</span>
+                            <h3>Engagement commun</h3>
+                            <p>Apple, Google et Microsoft s'engagent à étendre la connexion sans mot de passe fondée sur les standards de la FIDO Alliance.</p>
+                        </div>
+                    </li>
+                    <li class="reveal">
+                        <div class="tl-card">
+                            <span class="tl-date">Mai 2023</span>
+                            <h3>Ouverture chez Google</h3>
+                            <p>Google ouvre les clés d'accès à tous les comptes Google : c'est le point de départ de ma veille.</p>
+                        </div>
+                    </li>
+                    <li class="reveal">
+                        <div class="tl-card">
+                            <span class="tl-date">Oct. 2023</span>
+                            <h3>Par défaut chez Google</h3>
+                            <p>La clé d'accès devient la méthode de connexion proposée par défaut pour les comptes Google personnels.</p>
+                        </div>
+                    </li>
+                    <li class="reveal">
+                        <div class="tl-card">
+                            <span class="tl-date">Mai 2025</span>
+                            <h3>Sans mot de passe chez Microsoft</h3>
+                            <p>Les nouveaux comptes Microsoft sont créés sans mot de passe.</p>
+                        </div>
+                    </li>
+                    <li class="reveal">
+                        <div class="tl-card">
+                            <span class="tl-date">Mars 2026</span>
+                            <h3>Arrivée dans l'annuaire d'entreprise</h3>
+                            <p>Microsoft Entra ID passe les clés d'accès synchronisées et les profils de passkeys en disponibilité générale.</p>
+                        </div>
+                    </li>
+                    <li class="reveal">
+                        <div class="tl-card">
+                            <span class="tl-date">Mai 2026</span>
+                            <h3>5 milliards de passkeys</h3>
+                            <p>La FIDO Alliance estime à 5 milliards le nombre de clés d'accès utilisées ; 90 % du public interrogé les connaît.</p>
+                        </div>
+                    </li>
+                    <li class="reveal">
+                        <div class="tl-card">
+                            <span class="tl-date">Été 2026</span>
+                            <h3>L'attaque se déplace</h3>
+                            <p>Okta documente une campagne de vishing qui fait enregistrer la clé d'accès de l'attaquant sur des comptes Microsoft Entra.</p>
+                        </div>
+                    </li>
+                    <li class="reveal">
+                        <div class="tl-card">
+                            <span class="tl-date">Août 2026</span>
+                            <h3>1 milliard sur WhatsApp</h3>
+                            <p>WhatsApp annonce que plus d'un milliard de personnes utilisent une clé d'accès sur son service.</p>
+                        </div>
+                    </li>
+                    <li class="is-current reveal">
+                        <div class="tl-card">
+                            <span class="tl-date">Oct. 2026</span>
+                            <h3>7 milliards</h3>
+                            <p>Nouveau cap : environ 7 milliards de passkeys, et plus d'une connexion réussie sur trois passe désormais par une clé d'accès.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="block" id="bilan" aria-labelledby="t-bilan">
+            <div class="container">
+                <div class="sectionTitre"><h2 class="titleTrait" id="t-bilan"><span><span class="titleColor">LE</span> BILAN 2026</span></h2></div>
+                <div class="kpis">
+                    <div class="kpi reveal"><span class="num">7 Md</span><span class="lbl">de clés d'accès en circulation dans le monde</span><span class="src">FIDO Alliance · oct. 2026</span></div>
+                    <div class="kpi reveal"><span class="num">1 / 3</span><span class="lbl">des connexions réussies passent par une passkey</span><span class="src">FIDO Alliance · oct. 2026</span></div>
+                    <div class="kpi reveal"><span class="num">90 %</span><span class="lbl">des comptes sont éligibles, mais seuls 42 % sont enrôlés</span><span class="src">Passkey Index 2026</span></div>
+                    <div class="kpi reveal"><span class="num">75 %</span><span class="lbl">du public a activé une passkey sur au moins un compte</span><span class="src">State of Passkeys · mai 2026</span></div>
+                </div>
+                <p class="section-lead reveal" style="margin-top:32px">Réponse à ma question de 2023 : <strong>oui, les passkeys tiennent leur promesse principale</strong>, elles rendent l'hameçonnage classique inopérant au moment de la connexion. Mais le mot de passe n'a pas disparu : certains services le proposent encore avant la clé d'accès, et il reste la solution de secours.</p>
+            </div>
+        </section>
+
+        <section class="block" id="limites" aria-labelledby="t-limites">
+            <div class="container">
+                <div class="sectionTitre"><h2 class="titleTrait" id="t-limites"><span><span class="titleColor">LES</span> LIMITES</span></h2></div>
+                <div class="limits">
+                    <article class="limit reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></div><div><h3>L'attaque se déplace vers l'enrôlement</h3><p>Faute de pouvoir voler une passkey, des attaquants récupèrent un mot de passe et un code MFA par téléphone, puis enregistrent leur propre clé d'accès sur le compte de la victime.</p></div></article>
+                    <article class="limit reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><div><h3>La dépendance aux écosystèmes</h3><p>Les passkeys synchronisées sont stockées chez Apple, Google ou Microsoft : un compte suspendu ou un changement de plateforme complique l'accès.</p></div></article>
+                    <article class="limit reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></div><div><h3>Une portabilité encore partielle</h3><p>Le protocole d'échange de la FIDO Alliance (Credential Exchange) doit permettre de transférer ses clés entre gestionnaires, mais il est encore peu répandu.</p></div></article>
+                    <article class="limit reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><div><h3>Perte d'appareil et récupération</h3><p>Une clé liée à un seul appareil disparaît avec lui. La récupération de compte devient alors le maillon faible : il faut prévoir des moyens de secours.</p></div></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="block" id="analyse" aria-labelledby="t-analyse">
+            <div class="container">
+                <div class="sectionTitre"><h2 class="titleTrait" id="t-analyse"><span><span class="titleColor">MON</span> ANALYSE</span></h2></div>
+                <div class="analysis reveal">
+                    <h3>Et en entreprise&nbsp;? <span>Mes recommandations</span></h3>
+                    <p>Avec Microsoft Entra ID, les clés d'accès deviennent un vrai sujet d'infrastructure. Pour une DSI, l'enjeu n'est plus de les activer, mais de les déployer sans ouvrir de nouvelle porte :</p>
+                    <ol>
+                        <li>Choisir le type de clé selon le profil : <strong>liée à l'appareil</strong> (Windows Hello, clé FIDO2) pour les comptes à privilèges, synchronisée pour les autres.</li>
+                        <li><strong>Sécuriser l'enrôlement</strong> : n'autoriser l'ajout d'une passkey qu'après une authentification déjà résistante à l'hameçonnage, ou avec un accès temporaire délivré par le support.</li>
+                        <li><strong>Surveiller les nouvelles clés</strong> enregistrées et prévenir l'utilisateur : il repère rarement seul une clé ajoutée par un attaquant.</li>
+                        <li><strong>Retirer progressivement les méthodes faibles</strong> (SMS, mot de passe seul) et documenter la procédure de récupération de compte.</li>
+                        <li><strong>Accompagner les utilisateurs</strong> : c'est la conduite du changement qui transforme une passkey disponible en passkey réellement utilisée.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="block block--last" id="sources" aria-labelledby="t-sources">
+            <div class="container">
+                <div class="sectionTitre"><h2 class="titleTrait" id="t-sources"><span><span class="titleColor">MES</span> SOURCES</span></h2></div>
+                <p class="section-lead">Sources récentes (2026), puis les articles qui ont lancé ma veille en 2023.</p>
+                <div class="cardsVeille">
+                    <article class="cardContainer source-card reveal">
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>FIDO Alliance</span><time>Mai 2026</time></p>
+                            <h3 class="titleCard">State of Passkeys 2026 : rapport mondial</h3>
+                            <p class="article">Notoriété, adoption grand public et déploiement en entreprise : 5 milliards de clés d'accès estimées.</p>
+                            <span class="ext">Lire la source<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></span>
+                        </div>
+                        <a href="https://fidoalliance.org/fido-alliance-reports-accelerating-global-passkey-adoption-on-world-passkey-day-2026/" class="link" target="_blank" rel="noopener" aria-label="State of Passkeys 2026 : rapport mondial (FIDO Alliance, nouvel onglet)"></a>
+                    </article>
+                    <article class="cardContainer source-card reveal">
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>FIDO Alliance</span><time>Oct. 2026</time></p>
+                            <h3 class="titleCard">Passkey Index 2026</h3>
+                            <p class="article">Des comptes éligibles à l'usage réel : enrôlement, part des connexions et freins restants.</p>
+                            <span class="ext">Lire la source<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></span>
+                        </div>
+                        <a href="https://fidoalliance.org/passkey-index-2026/" class="link" target="_blank" rel="noopener" aria-label="Passkey Index 2026 (FIDO Alliance, nouvel onglet)"></a>
+                    </article>
+                    <article class="cardContainer source-card reveal">
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>Microsoft</span><time>Mars 2026</time></p>
+                            <h3 class="titleCard">Nouveautés Microsoft Entra : mars 2026</h3>
+                            <p class="article">Les clés d'accès synchronisées et les profils de passkeys passent en disponibilité générale dans Entra ID.</p>
+                            <span class="ext">Lire la source<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></span>
+                        </div>
+                        <a href="https://techcommunity.microsoft.com/t5/microsoft-entra-blog/what-s-new-in-microsoft-entra-march-2026/ba-p/4502150" class="link" target="_blank" rel="noopener" aria-label="Nouveautés Microsoft Entra : mars 2026 (Microsoft, nouvel onglet)"></a>
+                    </article>
+                    <article class="cardContainer source-card reveal">
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>Okta Threat Intelligence</span><time>2026</time></p>
+                            <h3 class="titleCard">Vishing : l'enrôlement des passkeys Entra ciblé</h3>
+                            <p class="article">Analyse d'une campagne qui fait enregistrer la clé d'accès de l'attaquant sur le compte de la victime.</p>
+                            <span class="ext">Lire la source<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></span>
+                        </div>
+                        <a href="https://www.okta.com/blog/threat-intelligence/vishing-actors-target-microsoft-entra-passkey-enrollment-/" class="link" target="_blank" rel="noopener" aria-label="Vishing : l&#x27;enrôlement des passkeys Entra ciblé (Okta Threat Intelligence, nouvel onglet)"></a>
+                    </article>
+                    <article class="cardContainer source-card reveal">
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>Clubic</span><time>Avr. 2026</time></p>
+                            <h3 class="titleCard">Passkeys : la technologie anti-phishing qui crée une nouvelle dépendance</h3>
+                            <p class="article">Dépendance aux grands écosystèmes, portabilité des clés et perte d'appareil : les limites à connaître.</p>
+                            <span class="ext">Lire la source<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></span>
+                        </div>
+                        <a href="https://www.clubic.com/dossier-609937-passkeys-la-technologie-anti-phishing-d-apple-et-google-qui-cree-une-nouvelle-dependance.html" class="link" target="_blank" rel="noopener" aria-label="Passkeys : la technologie anti-phishing qui crée une nouvelle dépendance (Clubic, nouvel onglet)"></a>
+                    </article>
+                    <article class="cardContainer source-card reveal">
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>Selectra</span><time>Sept. 2026</time></p>
+                            <h3 class="titleCard">Ce qui remplace le mot de passe sur vos comptes</h3>
+                            <p class="article">Google, Microsoft, Apple et WhatsApp : où en est la clé d'accès, et pourquoi garder des solutions de secours.</p>
+                            <span class="ext">Lire la source<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></span>
+                        </div>
+                        <a href="https://selectra.info/telecom/actualites/marche/passkeys-cle-acces-fin-du-mot-de-passe" class="link" target="_blank" rel="noopener" aria-label="Ce qui remplace le mot de passe sur vos comptes (Selectra, nouvel onglet)"></a>
+                    </article>
+                </div>
+
+                <h3 class="group-title" style="margin-top:56px"><span>Archives 2023 <small>· le début de ma veille</small></span></h3>
+                <div class="cardsVeille">
+                    <article class="cardContainer reveal">
+                        <div class="imageCard"><img src="./images/whatsapp.jpg" alt="" loading="lazy"></div>
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>Phonandroid</span><time>2023</time></p>
+                            <h3 class="titleCard">Les passkeys arrivent en force, nouvelle interface pour WhatsApp</h3>
+                            <p class="article">Récapitulatif de la semaine : les clés d'accès commencent à s'imposer chez les grands services.</p>
+                        </div>
+                        <a href="https://www.phonandroid.com/les-passkeys-arrivent-en-force-une-nouvelle-interface-pour-whatsapp-cest-le-recap-de-la-semaine.html" class="link" target="_blank" rel="noopener" aria-label="Les passkeys arrivent en force, nouvelle interface pour WhatsApp (Phonandroid, nouvel onglet)"></a>
+                    </article>
+                    <article class="cardContainer reveal">
+                        <div class="imageCard"><img src="./images/veille2.jpg" alt="" loading="lazy"></div>
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>L'Internaute</span><time>2023</time></p>
+                            <h3 class="titleCard">Google pousse ses utilisateurs à abandonner les mots de passe</h3>
+                            <p class="article">Google met en avant la passkey, une technologie encore peu démocratisée, comme alternative plus fiable.</p>
+                        </div>
+                        <a href="https://www.linternaute.com/hightech/internet/3709172-article/" class="link" target="_blank" rel="noopener" aria-label="Google pousse ses utilisateurs à abandonner les mots de passe (L'Internaute, nouvel onglet)"></a>
+                    </article>
+                    <article class="cardContainer reveal">
+                        <div class="imageCard"><img src="./images/veille3.png" alt="" loading="lazy"></div>
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>Clubic</span><time>2023</time></p>
+                            <h3 class="titleCard">Pourquoi privilégier les clés de sécurité aux mots de passe</h3>
+                            <p class="article">Le directeur cybersécurité de Google Cloud détaille l'intérêt des passkeys pour les utilisateurs.</p>
+                        </div>
+                        <a href="https://www.clubic.com/actualite-488116-google-explique-pourquoi-vous-devriez-privilegier-les-cles-de-securite-aux-mots-de-passe.html" class="link" target="_blank" rel="noopener" aria-label="Pourquoi privilégier les clés de sécurité aux mots de passe (Clubic, nouvel onglet)"></a>
+                    </article>
+                    <article class="cardContainer reveal">
+                        <div class="imageCard"><img src="./images/veille4.jpg" alt="" loading="lazy"></div>
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>Developpez.com</span><time>2023</time></p>
+                            <h3 class="titleCard">Google fait des passkeys son option par défaut</h3>
+                            <p class="article">Empreinte, visage ou code PIN : déverrouiller son appareil suffit pour se connecter.</p>
+                        </div>
+                        <a href="https://securite.developpez.com/actu/349400/Google-veut-rendre-les-mots-de-passe-obsoletes-en-faisant-des-passkeys-l-option-par-defaut/" class="link" target="_blank" rel="noopener" aria-label="Google fait des passkeys son option par défaut (Developpez.com, nouvel onglet)"></a>
+                    </article>
+                    <article class="cardContainer reveal">
+                        <div class="imageCard"><img src="./images/veille5.jpg" alt="" loading="lazy"></div>
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>Blog Nouvelles Technologies</span><time>2023</time></p>
+                            <h3 class="titleCard">Comment fonctionnent les passkeys ?</h3>
+                            <p class="article">Le fonctionnement multiplateforme : s'authentifier sur macOS avec un smartphone Android, par exemple.</p>
+                        </div>
+                        <a href="https://www.blog-nouvelles-technologies.fr/272556/comment-fonctionnent-passkeys-et-pourquoi-vous-devriez-utiliser/" class="link" target="_blank" rel="noopener" aria-label="Comment fonctionnent les passkeys ? (Blog Nouvelles Technologies, nouvel onglet)"></a>
+                    </article>
+                    <article class="cardContainer reveal">
+                        <div class="imageCard"><img src="./images/veille6.jpg" alt="" loading="lazy"></div>
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>La Minute</span><time>2023</time></p>
+                            <h3 class="titleCard">Google incite désormais à créer une passkey</h3>
+                            <p class="article">La nouvelle méthode d'authentification, plus sûre et plus pratique, est proposée à tous les comptes.</p>
+                        </div>
+                        <a href="https://laminute.info/2023/10/10/google-vous-pousse-desormais-a-creer-un-passkey-les-mots-de-passe-ont-un-pied-dans-la-tombe/" class="link" target="_blank" rel="noopener" aria-label="Google incite désormais à créer une passkey (La Minute, nouvel onglet)"></a>
+                    </article>
+                    <article class="cardContainer reveal">
+                        <div class="imageCard"><img src="./images/veille8.jpg" alt="" loading="lazy"></div>
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>01net</span><time>2023</time></p>
+                            <h3 class="titleCard">Amazon : créer une clé d'accès</h3>
+                            <p class="article">Tutoriel pour se connecter à Amazon sans saisir de mot de passe.</p>
+                        </div>
+                        <a href="https://www.01net.com/astuces/amazon-comment-creer-une-cle-dacces-pour-se-connecter-sans-saisir-de-mot-de-passe.html" class="link" target="_blank" rel="noopener" aria-label="Amazon : créer une clé d&#x27;accès (01net, nouvel onglet)"></a>
+                    </article>
+                    <article class="cardContainer reveal">
+                        <div class="imageCard"><img src="./images/veille9.jpg" alt="" loading="lazy"></div>
+                        <div class="descriptionCard">
+                            <p class="card-src"><span>MacGeneration</span><time>2023</time></p>
+                            <h3 class="titleCard">Chrome 118 accède aux passkeys du trousseau iCloud</h3>
+                            <p class="article">Sur Mac, Chrome peut utiliser une passkey enregistrée dans le trousseau iCloud.</p>
+                        </div>
+                        <a href="https://www.macg.co/logiciels/2023/10/chrome-118-peut-acceder-aux-passkeys-du-trousseau-icloud-sur-le-mac-139923" class="link" target="_blank" rel="noopener" aria-label="Chrome 118 accède aux passkeys du trousseau iCloud (MacGeneration, nouvel onglet)"></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section class="cta" aria-labelledby="cta-title">
+        <div class="container">
+            <div>
+                <h2 id="cta-title">Un poste, un projet, une question&nbsp;?</h2>
+                <p>Écrivez-moi par mail ou sur LinkedIn, je vous réponds rapidement.</p>
+            </div>
+            <div class="btn-row">
+                <a class="btn" href="mailto:hosni.manoubi@hotmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>M'écrire</a>
+                <a class="btn btn-ghost" href="https://www.linkedin.com/in/hosni-manoubi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+            </div>
+        </div>
+    </section>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="containerFooter">
+                <div>
+                    <a class="logoFooter" href="./index.html">
+                        <img src="images/logo.png" alt="" width="32" height="32">
+                        <span>Hosni Manoubi</span>
+                    </a>
+                    <p class="footer-tagline">Chef de projet infrastructure IT en alternance — infrastructures, cybersécurité et Microsoft&nbsp;365.</p>
+                </div>
+                <nav aria-label="Plan du site">
+                    <h2>Navigation</h2>
+                    <ul class="footer-links">
+                        <li><a href="./index.html">Accueil</a></li>
+                        <li><a href="./apropos.html">À propos</a></li>
+                        <li><a href="./projet.html">Projets</a></li>
+                        <li><a href="./veille.html">Veille</a></li>
+                        <li><a href="./doc/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
+                    </ul>
+                </nav>
+                <div class="contactFooter">
+                    <h2>Contact</h2>
+                    <ul>
+                        <li><a href="mailto:hosni.manoubi@hotmail.com" aria-label="M'envoyer un mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></li>
+                        <li><a href="https://www.linkedin.com/in/hosni-manoubi" target="_blank" rel="noopener" aria-label="Mon profil LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+                    </ul>
+                    <p class="mail-line"><a href="mailto:hosni.manoubi@hotmail.com">hosni.manoubi@hotmail.com</a></p>
+                </div>
+            </div>
+            <div class="copyrgth">
+                <p>Copyright © 2023-<span id="year">2026</span> Hosni Manoubi · Tous droits réservés.</p>
+                <p>Argenteuil · Île-de-France</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="to-top" type="button" aria-label="Revenir en haut de la page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 15-6-6-6 6"/></svg></button>
+    <script src="js/main.js" defer></script>
+</body>
+</html>
